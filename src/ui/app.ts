@@ -1,4 +1,4 @@
-import { addTask, type Task } from '../core/tasks'
+import { addTask, toggleTask, type Task } from '../core/tasks'
 import { loadTasks, saveTasks } from './storage'
 
 export function mountApp(root: HTMLElement): void {
@@ -26,15 +26,27 @@ export function mountApp(root: HTMLElement): void {
   message.setAttribute('role', 'alert')
 
   const list = document.createElement('ul')
-  renderTasks(list, tasks)
+
+  function save(): void {
+    message.textContent = saveTasks(tasks) ? '' : 'La liste ne peut pas être enregistrée.'
+  }
+
+  // Le navigateur a déjà coché la case : redessiner la liste lui ferait perdre le
+  // focus.
+  function toggle(index: number): void {
+    tasks = toggleTask(tasks, index)
+    save()
+  }
+
+  renderTasks(list, tasks, toggle)
 
   form.addEventListener('submit', (event) => {
     event.preventDefault()
     const updated = addTask(tasks, input.value)
     if (updated !== tasks) {
       tasks = updated
-      renderTasks(list, tasks)
-      message.textContent = saveTasks(tasks) ? '' : 'La liste ne peut pas être enregistrée.'
+      renderTasks(list, tasks, toggle)
+      save()
     }
     input.value = ''
     input.focus()
@@ -43,11 +55,26 @@ export function mountApp(root: HTMLElement): void {
   root.replaceChildren(title, form, message, list)
 }
 
-function renderTasks(list: HTMLElement, tasks: readonly Task[]): void {
+function renderTasks(
+  list: HTMLElement,
+  tasks: readonly Task[],
+  onToggle: (index: number) => void,
+): void {
   list.replaceChildren(
-    ...tasks.map((task) => {
+    ...tasks.map((task, index) => {
+      const box = document.createElement('input')
+      box.type = 'checkbox'
+      box.checked = task.done ?? false
+      box.addEventListener('change', () => onToggle(index))
+
+      const text = document.createElement('span')
+      text.textContent = task.text
+
+      const label = document.createElement('label')
+      label.append(box, text)
+
       const item = document.createElement('li')
-      item.textContent = task.text
+      item.append(label)
       return item
     }),
   )
