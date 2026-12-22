@@ -61,5 +61,9 @@ modifier son entrée et dire pourquoi.
   Essayé une fois sur un code piégé, il a trouvé le test affaibli et la fonction en
   trop ; `/code-review` n'a signalé que le test. `/code-review` reste utile à la
   demande.
+- **Un hook demande l'accord de Paul avant de pousser un test changé ou supprimé.**
+  Des tests affaiblis restent verts : ni le hook Stop ni GitHub ne le voient. Il
+  compare les fichiers au moment du push, car l'IA peut les modifier de plusieurs
+  façons. Ajouter un test ne demande rien.
 - **Fusion par Paul uniquement.** C'est lui qui essaie le résultat avant de
   l'accepter.
