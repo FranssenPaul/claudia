@@ -17,6 +17,7 @@ Paul supprime une tâche dont il n'a plus besoin. Elle disparaît tout de suite.
       c'était la dernière de la liste.
 - [ ] Si le navigateur refuse d'enregistrer, la tâche disparaît quand même et la
       page affiche « La liste ne peut pas être enregistrée. »
+- [ ] Après une suppression, le champ « Nouvelle tâche » est actif.
 
 ## Hors périmètre
 
