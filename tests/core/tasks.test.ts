@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { addTask, parseTasks } from '../../src/core/tasks'
+import { addTask, parseTasks, toggleTask, type Task } from '../../src/core/tasks'
 
 describe('ajouter une tâche', () => {
   test('la nouvelle tâche est en bas de la liste', () => {
@@ -50,4 +50,49 @@ describe('relire la liste enregistrée', () => {
   ])('le texte illisible « %s » donne une liste vide', (saved) => {
     expect(parseTasks(saved)).toEqual([])
   })
+})
+
+describe('cocher une tâche', () => {
+  const states = (tasks: readonly Task[]) =>
+    tasks.map(({ text, done }) => `${done ? 'x' : '-'} ${text}`)
+
+  const list = [{ text: 'Lire' }, { text: 'Acheter du pain' }]
+
+  test('une tâche ajoutée n’est pas cochée', () => {
+    expect(states(addTask([], 'Lire'))).toEqual(['- Lire'])
+  })
+
+  test('la tâche est cochée et l’ordre ne change pas', () => {
+    expect(states(toggleTask(list, 0))).toEqual(['x Lire', '- Acheter du pain'])
+  })
+
+  test('une tâche cochée peut être décochée', () => {
+    expect(states(toggleTask(toggleTask(list, 0), 0))).toEqual(['- Lire', '- Acheter du pain'])
+  })
+
+  test('avec deux textes identiques, une seule tâche est cochée', () => {
+    const twins = [{ text: 'Acheter du pain' }, { text: 'Acheter du pain' }]
+    expect(states(toggleTask(twins, 1))).toEqual(['- Acheter du pain', 'x Acheter du pain'])
+  })
+
+  test('ajouter une tâche ne décoche pas les autres', () => {
+    const updated = addTask(toggleTask(list, 0), 'Courir')
+    expect(states(updated)).toEqual(['x Lire', '- Acheter du pain', '- Courir'])
+  })
+
+  test('une liste relue garde ses tâches cochées', () => {
+    const saved = JSON.stringify(toggleTask(list, 0))
+    expect(states(parseTasks(saved))).toEqual(['x Lire', '- Acheter du pain'])
+  })
+
+  test('une liste enregistrée avant les cases est relue sans tâche cochée', () => {
+    expect(states(parseTasks('[{"text":"Lire"}]'))).toEqual(['- Lire'])
+  })
+
+  test.each(['[{"text":"Lire","done":"oui"}]', '[{"text":"Lire","done":null}]'])(
+    'le texte illisible « %s » donne une liste vide',
+    (saved) => {
+      expect(parseTasks(saved)).toEqual([])
+    },
+  )
 })

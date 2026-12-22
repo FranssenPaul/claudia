@@ -105,3 +105,50 @@ describe('quand le navigateur refuse d’enregistrer', () => {
     expect(texts()).toEqual(['Lire', 'Acheter du pain'])
   })
 })
+
+describe('garder les tâches cochées', () => {
+  const boxes = () => [...root.querySelectorAll<HTMLInputElement>('li input[type="checkbox"]')]
+  const checked = () => boxes().map((box) => box.checked)
+
+  test('après un rechargement, les tâches cochées le sont toujours', () => {
+    openPage()
+    add('Lire')
+    add('Acheter du pain')
+    boxes()[0].click()
+    openPage()
+    expect(texts()).toEqual(['Lire', 'Acheter du pain'])
+    expect(checked()).toEqual([true, false])
+  })
+
+  test('après un rechargement, une tâche décochée le reste', () => {
+    openPage()
+    add('Lire')
+    boxes()[0].click()
+    openPage()
+    boxes()[0].click()
+    openPage()
+    expect(checked()).toEqual([false])
+  })
+
+  // Clé et format de la fiche 002 : les listes déjà enregistrées en dépendent.
+  test('une liste enregistrée avant les cases est conservée, sans tâche cochée', () => {
+    localStorage.setItem('claudia.tasks', '[{"text":"Lire"},{"text":"Acheter du pain"}]')
+    openPage()
+    expect(texts()).toEqual(['Lire', 'Acheter du pain'])
+    expect(checked()).toEqual([false, false])
+  })
+
+  test('si l’enregistrement est refusé, la tâche est cochée quand même, avec le message', () => {
+    openPage()
+    add('Lire')
+    expect(message()).toBe('')
+    const setItem = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(refuse)
+    boxes()[0].click()
+    expect(checked()).toEqual([true])
+    expect(message()).toBe(refusal)
+
+    setItem.mockRestore()
+    boxes()[0].click()
+    expect(message()).toBe('')
+  })
+})
