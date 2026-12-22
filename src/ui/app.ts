@@ -44,7 +44,8 @@ export function mountApp(root: HTMLElement): void {
     tasks = removeTask(tasks, index)
     renderTasks(list, tasks, toggle, remove)
     save()
-    input.focus()
+    // Sans défiler : supprimer en bas d'une longue liste ne ramène pas en haut.
+    input.focus({ preventScroll: true })
   }
 
   renderTasks(list, tasks, toggle, remove)
