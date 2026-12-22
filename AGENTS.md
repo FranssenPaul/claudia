@@ -5,6 +5,10 @@ y apprend à structurer un projet codé par l'IA. Le plan est dans
 `docs/structure-ia.md` : avancer d'une seule brique à la fois et attendre
 l'accord de Paul avant la suivante.
 
+Avant de proposer une fonctionnalité ou un outil, lire `docs/vision.md` et
+`docs/decisions.md`. Y noter toute nouvelle décision de Paul, avec sa raison.
+Ne pas y décrire le code.
+
 ## Règles
 
 - Noms de fichiers, de fonctions et de variables en anglais. Textes affichés,
@@ -18,6 +22,7 @@ l'accord de Paul avant la suivante.
 
 - Demander à Paul avant d'ajouter une dépendance, ou de modifier ou supprimer
   un test existant.
+- Ne jamais pousser sur `main` : passer par une branche et une pull request.
 - Ne jamais fusionner une pull request : Paul seul le fait.
 - Pour le reste du travail demandé, avancer sans demander, y compris créer une
   branche, commiter et pousser. Regrouper les questions utiles en une fois,
