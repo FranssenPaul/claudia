@@ -1,0 +1,47 @@
+# Contrôle final de chaque pull request, sur une machine neuve.
+name: check
+
+# Un seul déclenchement : pas de deuxième exécution pour le push de la branche.
+on: pull_request
+
+permissions:
+  contents: read
+
+# Un nouveau push annule l'exécution précédente de la même pull request.
+concurrency:
+  group: check-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  # `main` exige ce contrôle par son nom : ne pas le renommer sans changer la
+  # règle GitHub, sinon plus aucune fusion n'est possible.
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2
+
+      # Si seuls des textes changent, la suite est sautée et le contrôle est vert.
+      # Un filtre `paths` sur le workflow laisserait la fusion bloquée en attente.
+      - name: Du code a-t-il changé ?
+        id: code
+        run: |
+          changed=$(git diff --name-only HEAD^1 HEAD -- . ':!*.md')
+          echo "$changed"
+          if [ -n "$changed" ]; then echo "changed=true" >> "$GITHUB_OUTPUT"; fi
+
+      - if: steps.code.outputs.changed
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - if: steps.code.outputs.changed
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: pnpm
+      - if: steps.code.outputs.changed
+        run: pnpm install --frozen-lockfile
+      - if: steps.code.outputs.changed
+        run: pnpm check
+      - if: steps.code.outputs.changed
+        run: pnpm build

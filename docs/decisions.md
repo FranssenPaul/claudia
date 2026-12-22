@@ -44,5 +44,10 @@ modifier son entrée et dire pourquoi.
   veut s'arrêter, pour que ce contrôle ne dépende pas d'elle. Il ne fait rien si
   le code n'a pas changé, et prévient Paul si l'erreur persiste, plutôt que de
   faire tourner l'IA en boucle.
+- **GitHub refait les contrôles, et `main` les exige.** Il part d'une machine
+  neuve et vérifie toute pull request, même faite hors de Claude Code. Une seule
+  exécution par changement et rien à installer pour un simple texte, pour
+  économiser les minutes. Zéro approbation requise : Paul ne peut pas approuver
+  une pull request ouverte sous son propre compte.
 - **Fusion par Paul uniquement.** C'est lui qui essaie le résultat avant de
   l'accepter.
