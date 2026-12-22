@@ -24,6 +24,9 @@ modifier son entrée et dire pourquoi.
   sert déjà dans adtabulam.
 - **Vite et Vitest.** Vite sert la page pendant le développement et construit les
   fichiers finaux ; Vitest réutilise sa configuration.
+- **jsdom, pour les tests seulement.** Il simule une page, ce qui permet de
+  revérifier à chaque changement le formulaire, le champ vidé et le focus. Il ne
+  simule pas la vraie touche Entrée : elle s'essaie dans un navigateur.
 - **Claude Code, sans Copilot.**
 
 ## Méthode

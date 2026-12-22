@@ -12,8 +12,18 @@ Ne pas y décrire le code.
 Ne coder une fonctionnalité qu'à partir d'une fiche de `specs/` fusionnée par
 Paul, et s'en tenir à ses critères.
 
+## Commandes
+
+- `pnpm check` : types et tests, à lancer avant chaque commit de code.
+- `pnpm build` : compilation, à lancer avant de pousser.
+- `pnpm dev` : page de développement.
+
 ## Règles
 
+- `src/core/` contient la logique et n'importe rien hors de `src/core/`.
+  L'affichage va dans `src/ui/`.
+- Écrire les tests depuis les critères de la fiche, dans un commit séparé, avant
+  le code.
 - Noms de fichiers, de fonctions et de variables en anglais. Textes affichés,
   documents, fiches et commits en français.
 - Dépôt public : n'y écrire rien de confidentiel.
