@@ -40,5 +40,9 @@ modifier son entrée et dire pourquoi.
 - **Branches et pull requests dès l'étape 2**, sans attendre la protection de
   `main` à l'étape 6. Paul relit ainsi chaque changement avant qu'il n'entre dans
   `main`.
+- **Hook Stop avec un seul renvoi au travail.** Il lance `pnpm check` quand l'IA
+  veut s'arrêter, pour que ce contrôle ne dépende pas d'elle. Il ne fait rien si
+  le code n'a pas changé, et prévient Paul si l'erreur persiste, plutôt que de
+  faire tourner l'IA en boucle.
 - **Fusion par Paul uniquement.** C'est lui qui essaie le résultat avant de
   l'accepter.

@@ -115,6 +115,8 @@ Si l'IA se trompe deux fois sur la même chose, ajouter un test, un contrôle ou
 | 8 | Un skill, si une procédure se répète | Quand un skill est utile |
 | 9 | Dépôt modèle tiré de claudia | Ce qui se réutilise (la structure) et ce qui est propre à chaque projet (vision, décisions, fiches) |
 
+À régler à l'étape 6, pour économiser les minutes de GitHub Actions : un seul déclenchement par changement, annulation des exécutions dépassées, durée maximale, et pas de tests pour un simple texte, sans bloquer la fusion.
+
 Exercice utile à l'étape 5 : introduire volontairement une erreur de type et observer le hook renvoyer l'IA au travail.
 
 ## Limites connues
