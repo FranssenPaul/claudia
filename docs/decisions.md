@@ -9,6 +9,9 @@ modifier son entrée et dire pourquoi.
   avant de se lancer dans un vrai projet.
 - **Ensuite, un jeu commercialisable en TypeScript et PixiJS**, en code pur, sans
   éditeur visuel. Il se fera dans un autre dépôt, privé.
+- **La structure réutilisable est dans un dépôt à part, `modele-ia`.** Un nouveau
+  projet part ainsi d'une base propre, sans la liste de tâches. Claudia reste le
+  terrain d'essai.
 
 ## Application
 

@@ -1,9 +1,10 @@
 # Claudia
 
 Liste de tâches dans le navigateur, sans serveur. Projet d'entraînement : Paul
-y apprend à structurer un projet codé par l'IA. Le plan est dans
-`docs/structure-ia.md` : avancer d'une seule brique à la fois et attendre
-l'accord de Paul avant la suivante.
+y a appris à structurer un projet codé par l'IA, selon le plan de
+`docs/structure-ia.md`, maintenant terminé. C'est aussi le terrain d'essai du dépôt
+`modele-ia` : changer une seule brique de la structure à la fois, avec l'accord de
+Paul, et lui proposer de la recopier dans le modèle quand elle a fait ses preuves.
 
 Avant de proposer une fonctionnalité ou un outil, lire `docs/vision.md` et
 `docs/decisions.md`. Y noter toute nouvelle décision de Paul, avec sa raison.
