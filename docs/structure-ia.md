@@ -18,6 +18,8 @@ Résumé d'une conversation du 22 décembre 2026 entre Paul et Claude, révisé 
 - Le faire dans Claude Code.
 - Travailler avec GitHub et des pull requests, dans le dépôt public `FranssenPaul/claudia`.
 - Ne pas utiliser Copilot.
+- Application : une page web sans serveur, avec les tâches gardées sur l'appareil. C'est la forme la plus proche du futur jeu.
+- Outils : pnpm, Vite et Vitest, sans framework d'interface.
 - Ensuite seulement, un jeu commercialisable en code pur, sans éditeur visuel, avec TypeScript et PixiJS.
 
 ## Ce qui reste à décider
@@ -118,6 +120,7 @@ Si l'IA se trompe deux fois sur la même chose, ajouter un test, un contrôle ou
 | 6 | Issue, branche, pull request, contrôles GitHub, protection de `main` | Le circuit complet |
 | 7 | Relecteur, comparé à `/code-review` | L'intérêt d'un regard neuf |
 | 8 | Un skill, si une procédure se répète | Quand un skill est utile |
+| 9 | Dépôt modèle tiré de claudia | Ce qui se réutilise (la structure) et ce qui est propre à chaque projet (vision, décisions, fiches) |
 
 Exercice utile à l'étape 5 : introduire volontairement une erreur de type et observer le hook renvoyer l'IA au travail.
 

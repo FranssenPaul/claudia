@@ -1,0 +1,24 @@
+# Claudia
+
+Liste de tâches dans le navigateur, sans serveur. Projet d'entraînement : Paul
+y apprend à structurer un projet codé par l'IA. Le plan est dans
+`docs/structure-ia.md` : avancer d'une seule brique à la fois et attendre
+l'accord de Paul avant la suivante.
+
+## Règles
+
+- Noms de fichiers, de fonctions et de variables en anglais. Textes affichés,
+  documents, fiches et commits en français.
+- Dépôt public : n'y écrire rien de confidentiel.
+- Économiser GitHub Actions : lancer les contrôles en local et ne pousser que
+  s'ils passent, en regroupant les commits. Ne pas pousser pour voir si la CI
+  passe : lire le journal d'un échec et le reproduire en local d'abord.
+
+## Autonomie
+
+- Demander à Paul avant d'ajouter une dépendance, ou de modifier ou supprimer
+  un test existant.
+- Ne jamais fusionner une pull request : Paul seul le fait.
+- Pour le reste du travail demandé, avancer sans demander, y compris créer une
+  branche, commiter et pousser. Regrouper les questions utiles en une fois,
+  avec une recommandation.
