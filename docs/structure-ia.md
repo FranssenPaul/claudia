@@ -13,14 +13,7 @@ Résumé d'une conversation du 22 décembre 2026 entre Paul et Claude, révisé 
 
 ## Ce que Paul a décidé
 
-- Apprendre la structure sur un projet expérimental, sans jeu.
-- Sujet du projet d'entraînement : une liste de tâches simple, en TypeScript.
-- Le faire dans Claude Code.
-- Travailler avec GitHub et des pull requests, dans le dépôt public `FranssenPaul/claudia`.
-- Ne pas utiliser Copilot.
-- Application : une page web sans serveur, avec les tâches gardées sur l'appareil. C'est la forme la plus proche du futur jeu.
-- Outils : pnpm, Vite et Vitest, sans framework d'interface.
-- Ensuite seulement, un jeu commercialisable en code pur, sans éditeur visuel, avec TypeScript et PixiJS.
+Voir [`decisions.md`](decisions.md) pour les décisions et leur raison, et [`vision.md`](vision.md) pour l'application.
 
 ## Ce qui reste à décider
 
@@ -103,7 +96,7 @@ Si l'IA se trompe deux fois sur la même chose, ajouter un test, un contrôle ou
 
 - On ne peut pas approuver sa propre pull request, et celles de l'IA passent sous le compte de Paul. Réglage conseillé : pull request obligatoire, contrôles verts obligatoires, zéro approbation requise.
 - La protection de `main` est gratuite sur un dépôt public. Sur un dépôt privé, elle demande GitHub Pro (environ 4 dollars par mois) et se règle dépôt par dépôt.
-- Pour l'entraînement : dépôt public. La protection de `main` et GitHub Actions y sont gratuits, donc l'interdiction de pousser sur `main` devient un vrai contrôle, posé à l'étape 6. Avant cette étape, les premiers commits vont directement sur `main`. Le code est visible par tous, ce qui ne gêne pas ici.
+- Pour l'entraînement : dépôt public. La protection de `main` et GitHub Actions y sont gratuits, donc l'interdiction de pousser sur `main` devient un vrai contrôle, posé à l'étape 6. Avant cette étape, l'IA passe déjà par des branches et des pull requests, mais ce n'est qu'une consigne. Le code est visible par tous, ce qui ne gêne pas ici.
 - Pour le jeu à vendre : dépôt privé et GitHub Pro.
 - Tester d'abord en local, c'est plus rapide. GitHub refait le contrôle final. Sur un dépôt privé, cela économise aussi les minutes.
 - Aperçus en ligne : Cloudflare Pages, plutôt que GitHub Pages.

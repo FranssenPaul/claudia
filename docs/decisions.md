@@ -1,0 +1,39 @@
+# Décisions
+
+Une entrée par décision de Paul, avec sa raison. Quand une décision change,
+modifier son entrée et dire pourquoi.
+
+## Projet
+
+- **S'entraîner sur une liste de tâches, sans jeu.** Pour apprendre la structure
+  avant de se lancer dans un vrai projet.
+- **Ensuite, un jeu commercialisable en TypeScript et PixiJS**, en code pur, sans
+  éditeur visuel. Il se fera dans un autre dépôt, privé.
+
+## Application
+
+- **Page web sans serveur, tâches gardées dans le navigateur.** C'est la forme la
+  plus proche du futur jeu. Conséquence acceptée : pas de synchronisation entre
+  appareils.
+- **TypeScript, sans framework d'interface.** TypeScript est le langage prévu
+  pour le jeu. L'application est trop petite pour avoir besoin d'un framework.
+
+## Outils
+
+- **pnpm.** Il signale une bibliothèque utilisée sans être déclarée, et Paul s'en
+  sert déjà dans adtabulam.
+- **Vite et Vitest.** Vite sert la page pendant le développement et construit les
+  fichiers finaux ; Vitest réutilise sa configuration.
+- **Claude Code, sans Copilot.**
+
+## Méthode
+
+- **GitHub et pull requests, dans un dépôt public.** La protection de `main` et
+  GitHub Actions y sont gratuits.
+- **Code en anglais ; textes affichés, documents, fiches et commits en
+  français.**
+- **Branches et pull requests dès l'étape 2**, sans attendre la protection de
+  `main` à l'étape 6. Paul relit ainsi chaque changement avant qu'il n'entre dans
+  `main`.
+- **Fusion par Paul uniquement.** C'est lui qui essaie le résultat avant de
+  l'accepter.
