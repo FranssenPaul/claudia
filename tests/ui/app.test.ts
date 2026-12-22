@@ -49,6 +49,12 @@ describe('ajouter une tâche dans la page', () => {
     expect(root.innerHTML).toBe(before)
   })
 
+  test('un texte fait seulement d’espaces vide le champ', () => {
+    addWithButton('   ')
+    expect(field().value).toBe('')
+    expect(document.activeElement).toBe(field())
+  })
+
   test('un texte qui ressemble à du HTML est affiché tel quel', () => {
     addWithButton('<b>Lire</b>')
     expect(texts()).toEqual(['<b>Lire</b>'])

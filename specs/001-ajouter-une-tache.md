@@ -14,6 +14,7 @@ Paul tape un texte, le valide, et la tâche apparaît dans la liste.
       suivante sans cliquer.
 - [ ] Un texte vide, ou fait seulement d'espaces, n'ajoute rien et n'affiche pas
       d'erreur.
+- [ ] Un texte fait seulement d'espaces vide aussi le champ.
 - [ ] «   pain   » devient « pain » : les espaces du début et de la fin sont
       retirés.
 - [ ] Ajouter deux fois « Acheter du pain » donne deux tâches.
