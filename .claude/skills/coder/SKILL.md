@@ -27,8 +27,10 @@ s'appliquent à chaque étape.
    Appeler le sous-agent `reviewer` en lui donnant seulement la fiche et ce fichier,
    sans défendre le travail. Vérifier chaque point signalé et corriger ce qui est
    fondé. Si le code a changé, demander une seconde relecture, la dernière.
-7. **Pull request.** Lancer `pnpm check` et `pnpm build`, pousser une seule fois et
-   ouvrir la pull request avec les preuves et le résultat de la relecture. Attendre
+7. **Pull request.** Lancer `pnpm check` et `pnpm build`. Pousser une seule fois,
+   avec `git push` seul dans sa commande : un hook demande l'accord de Paul si un
+   test existant a changé. S'il refuse, ne pas contourner : corriger ou lui demander.
+   Ouvrir la pull request avec les preuves et le résultat de la relecture. Attendre
    le résultat du contrôle GitHub.
 8. **Compte rendu.** Donner à Paul le lien, les points à décider, ce qu'il doit
    essayer lui-même, pas à pas, et la commande pour lancer la page. Il fusionne s'il
