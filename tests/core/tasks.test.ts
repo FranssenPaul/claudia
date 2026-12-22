@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { addTask, parseTasks, toggleTask, type Task } from '../../src/core/tasks'
+import { addTask, parseTasks, removeTask, toggleTask, type Task } from '../../src/core/tasks'
 
 describe('ajouter une tâche', () => {
   test('la nouvelle tâche est en bas de la liste', () => {
@@ -95,4 +95,35 @@ describe('cocher une tâche', () => {
       expect(parseTasks(saved)).toEqual([])
     },
   )
+})
+
+describe('supprimer une tâche', () => {
+  test('la tâche disparaît et l’ordre des autres ne change pas', () => {
+    const list = [{ text: 'Lire' }, { text: 'Acheter du pain' }, { text: 'Courir' }]
+    expect(removeTask(list, 1)).toEqual([{ text: 'Lire' }, { text: 'Courir' }])
+  })
+
+  test('les autres tâches restent cochées ou non cochées', () => {
+    const list = [
+      { text: 'Lire', done: true },
+      { text: 'Acheter du pain' },
+      { text: 'Courir', done: false },
+      { text: 'Dormir', done: true },
+    ]
+    expect(removeTask(list, 1)).toEqual([
+      { text: 'Lire', done: true },
+      { text: 'Courir', done: false },
+      { text: 'Dormir', done: true },
+    ])
+  })
+
+  test('avec deux textes identiques, seule la tâche choisie est supprimée', () => {
+    const twins = [{ text: 'Acheter du pain' }, { text: 'Acheter du pain', done: true }]
+    expect(removeTask(twins, 0)).toEqual([{ text: 'Acheter du pain', done: true }])
+    expect(removeTask(twins, 1)).toEqual([{ text: 'Acheter du pain' }])
+  })
+
+  test('supprimer la seule tâche donne une liste vide', () => {
+    expect(removeTask([{ text: 'Lire' }], 0)).toEqual([])
+  })
 })

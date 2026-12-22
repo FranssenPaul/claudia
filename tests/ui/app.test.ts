@@ -13,7 +13,7 @@ beforeEach(() => {
 
 const field = () => root.querySelector('input')!
 const button = () => root.querySelector('button')!
-const texts = () => [...root.querySelectorAll('li')].map((item) => item.textContent)
+const texts = () => [...root.querySelectorAll('li label')].map((item) => item.textContent)
 
 function addWithButton(text: string) {
   field().value = text
@@ -120,5 +120,70 @@ describe('cocher une tâche dans la page', () => {
     box.focus()
     box.click()
     expect(document.activeElement).toBe(box)
+  })
+})
+
+describe('supprimer une tâche dans la page', () => {
+  const removeButtons = () => [...root.querySelectorAll<HTMLButtonElement>('li button')]
+  const boxes = () => [...root.querySelectorAll<HTMLInputElement>('li input[type="checkbox"]')]
+  const checked = () => boxes().map((box) => box.checked)
+
+  test('chaque tâche a un bouton « Supprimer »', () => {
+    addWithButton('Lire')
+    addWithButton('Acheter du pain')
+    const labels = [...root.querySelectorAll('li')].map((item) =>
+      [...item.querySelectorAll('button')].map((each) => each.textContent),
+    )
+    expect(labels).toEqual([['Supprimer'], ['Supprimer']])
+  })
+
+  test('un seul clic supprime la tâche, et l’ordre des autres ne change pas', () => {
+    addWithButton('Lire')
+    addWithButton('Acheter du pain')
+    addWithButton('Courir')
+    removeButtons()[1].click()
+    expect(texts()).toEqual(['Lire', 'Courir'])
+  })
+
+  test('les autres tâches restent cochées ou non cochées', () => {
+    addWithButton('Lire')
+    addWithButton('Acheter du pain')
+    addWithButton('Courir')
+    addWithButton('Dormir')
+    boxes()[0].click()
+    boxes()[3].click()
+    removeButtons()[1].click()
+    expect(texts()).toEqual(['Lire', 'Courir', 'Dormir'])
+    expect(checked()).toEqual([true, false, true])
+  })
+
+  test('avec deux textes identiques, supprimer la première laisse celle qui est cochée', () => {
+    addWithButton('Acheter du pain')
+    addWithButton('Acheter du pain')
+    boxes()[1].click()
+    removeButtons()[0].click()
+    expect(texts()).toEqual(['Acheter du pain'])
+    expect(checked()).toEqual([true])
+  })
+
+  // Après une suppression, les tâches suivantes changent de position.
+  test('après une suppression, les boutons et les cases visent la bonne tâche', () => {
+    addWithButton('Lire')
+    addWithButton('Acheter du pain')
+    addWithButton('Courir')
+    addWithButton('Dormir')
+    removeButtons()[0].click()
+    boxes()[2].click()
+    removeButtons()[0].click()
+    expect(texts()).toEqual(['Courir', 'Dormir'])
+    expect(checked()).toEqual([false, true])
+  })
+
+  test('après une suppression, le champ est actif', () => {
+    addWithButton('Lire')
+    const remove = removeButtons()[0]
+    remove.focus() // comme un vrai clic
+    remove.click()
+    expect(document.activeElement).toBe(field())
   })
 })

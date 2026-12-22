@@ -14,7 +14,7 @@ function openPage() {
   mountApp(root)
 }
 
-const texts = () => [...root.querySelectorAll('li')].map((item) => item.textContent)
+const texts = () => [...root.querySelectorAll('li label')].map((item) => item.textContent)
 const message = () => root.querySelector('[role="alert"]')?.textContent ?? ''
 
 function add(text: string) {
@@ -161,5 +161,41 @@ describe('garder les tâches cochées', () => {
     setItem.mockRestore()
     boxes()[0].click()
     expect(message()).toBe('')
+  })
+})
+
+describe('garder les suppressions', () => {
+  const removeButtons = () => [...root.querySelectorAll<HTMLButtonElement>('li button')]
+
+  test('après un rechargement, la tâche supprimée ne revient pas', () => {
+    openPage()
+    add('Lire')
+    add('Acheter du pain')
+    add('Courir')
+    removeButtons()[1].click()
+    openPage()
+    expect(texts()).toEqual(['Lire', 'Courir'])
+  })
+
+  test('après un rechargement, la dernière tâche de la liste ne revient pas non plus', () => {
+    openPage()
+    add('Lire')
+    openPage()
+    removeButtons()[0].click()
+    expect(texts()).toEqual([])
+    openPage()
+    expect(texts()).toEqual([])
+    expect(message()).toBe('')
+  })
+
+  test('si l’enregistrement est refusé, la tâche disparaît quand même, avec le message', () => {
+    openPage()
+    add('Lire')
+    add('Acheter du pain')
+    expect(message()).toBe('')
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(refuse)
+    removeButtons()[0].click()
+    expect(texts()).toEqual(['Acheter du pain'])
+    expect(message()).toBe(refusal)
   })
 })

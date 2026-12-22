@@ -11,6 +11,10 @@ export function toggleTask(tasks: readonly Task[], index: number): readonly Task
   return tasks.map((task, i) => (i === index ? { ...task, done: !task.done } : task))
 }
 
+export function removeTask(tasks: readonly Task[], index: number): readonly Task[] {
+  return tasks.filter((_, i) => i !== index)
+}
+
 export function parseTasks(saved: string | null): readonly Task[] {
   if (saved === null) return []
   try {
