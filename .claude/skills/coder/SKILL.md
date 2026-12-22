@@ -21,7 +21,15 @@ s'appliquent à chaque étape.
 5. **Essai.** Essayer chaque critère dans un vrai Chrome, avec un profil temporaire.
    Cocher dans la fiche seulement ceux qui ont été constatés et dire lesquels ne
    l'ont pas été. Arrêter ensuite ce qui a été lancé.
-6. **Pull request.** Lancer `pnpm check` et `pnpm build`, pousser une seule fois et
-   ouvrir la pull request avec les preuves. Attendre le résultat du contrôle GitHub.
-7. **Compte rendu.** Donner à Paul le lien, ce qu'il doit essayer lui-même, pas à
-   pas, et la commande pour lancer la page. Il fusionne s'il est satisfait.
+6. **Relecture.** Tout étant commité, écrire les commits de la branche dans un
+   fichier :
+   `mkdir -p node_modules/.cache/claudia && git log --reverse -p main..HEAD > node_modules/.cache/claudia/review.diff`.
+   Appeler le sous-agent `reviewer` en lui donnant seulement la fiche et ce fichier,
+   sans défendre le travail. Vérifier chaque point signalé et corriger ce qui est
+   fondé. Si le code a changé, demander une seconde relecture, la dernière.
+7. **Pull request.** Lancer `pnpm check` et `pnpm build`, pousser une seule fois et
+   ouvrir la pull request avec les preuves et le résultat de la relecture. Attendre
+   le résultat du contrôle GitHub.
+8. **Compte rendu.** Donner à Paul le lien, les points à décider, ce qu'il doit
+   essayer lui-même, pas à pas, et la commande pour lancer la page. Il fusionne s'il
+   est satisfait.

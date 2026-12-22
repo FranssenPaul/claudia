@@ -53,5 +53,10 @@ modifier son entrée et dire pourquoi.
   répété à l'identique pour les fiches 001 et 002, et laisse Paul choisir le
   moment. Il attend son accord sur le plan. Le hook et GitHub restent en dehors :
   ils vérifient même si une étape est sautée.
+- **Un relecteur maison, `reviewer`, plutôt que `/code-review` dans `/coder`.** Il
+  part de la fiche et n'a aucun outil pour modifier ou lancer quoi que ce soit.
+  Essayé une fois sur un code piégé, il a trouvé le test affaibli et la fonction en
+  trop ; `/code-review` n'a signalé que le test. `/code-review` reste utile à la
+  demande.
 - **Fusion par Paul uniquement.** C'est lui qui essaie le résultat avant de
   l'accepter.
