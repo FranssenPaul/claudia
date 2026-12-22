@@ -61,3 +61,64 @@ describe('ajouter une tâche dans la page', () => {
     expect(texts()).toEqual(['<b>Lire</b>'])
   })
 })
+
+// jsdom ne charge pas la feuille de style : on vérifie l'état des cases. Le texte
+// barré s'essaie dans un vrai navigateur.
+describe('cocher une tâche dans la page', () => {
+  const boxes = () => [...root.querySelectorAll<HTMLInputElement>('li input[type="checkbox"]')]
+  const checked = () => boxes().map((box) => box.checked)
+
+  test('chaque tâche a une case, qui n’est pas cochée à l’ajout', () => {
+    addWithButton('Lire')
+    addWithButton('Acheter du pain')
+    expect(checked()).toEqual([false, false])
+  })
+
+  test('un clic sur la case coche la tâche sans changer l’ordre', () => {
+    addWithButton('Lire')
+    addWithButton('Acheter du pain')
+    boxes()[0].click()
+    expect(checked()).toEqual([true, false])
+    expect(texts()).toEqual(['Lire', 'Acheter du pain'])
+  })
+
+  test('un clic sur le texte a le même effet, dans les deux sens', () => {
+    addWithButton('Lire')
+    const text = [...root.querySelectorAll<HTMLElement>('li *')].find(
+      (element) => element.childElementCount === 0 && element.textContent === 'Lire',
+    )!
+    text.click()
+    expect(checked()).toEqual([true])
+    text.click()
+    expect(checked()).toEqual([false])
+  })
+
+  test('un deuxième clic sur la case décoche la tâche', () => {
+    addWithButton('Lire')
+    boxes()[0].click()
+    boxes()[0].click()
+    expect(checked()).toEqual([false])
+  })
+
+  test('avec deux textes identiques, une seule tâche est cochée', () => {
+    addWithButton('Acheter du pain')
+    addWithButton('Acheter du pain')
+    boxes()[1].click()
+    expect(checked()).toEqual([false, true])
+  })
+
+  test('ajouter une tâche ne décoche pas les autres', () => {
+    addWithButton('Lire')
+    boxes()[0].click()
+    addWithButton('Acheter du pain')
+    expect(checked()).toEqual([true, false])
+  })
+
+  test('la case garde le focus, pour continuer au clavier', () => {
+    addWithButton('Lire')
+    const box = boxes()[0]
+    box.focus()
+    box.click()
+    expect(document.activeElement).toBe(box)
+  })
+})
