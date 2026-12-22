@@ -1,4 +1,4 @@
-import { addTask, toggleTask, type Task } from '../core/tasks'
+import { addTask, removeTask, toggleTask, type Task } from '../core/tasks'
 import { loadTasks, saveTasks } from './storage'
 
 export function mountApp(root: HTMLElement): void {
@@ -38,14 +38,23 @@ export function mountApp(root: HTMLElement): void {
     save()
   }
 
-  renderTasks(list, tasks, toggle)
+  // Les tâches suivantes changent de position : toute la liste est redessinée, et
+  // le bouton cliqué disparaît avec le focus.
+  function remove(index: number): void {
+    tasks = removeTask(tasks, index)
+    renderTasks(list, tasks, toggle, remove)
+    save()
+    input.focus()
+  }
+
+  renderTasks(list, tasks, toggle, remove)
 
   form.addEventListener('submit', (event) => {
     event.preventDefault()
     const updated = addTask(tasks, input.value)
     if (updated !== tasks) {
       tasks = updated
-      renderTasks(list, tasks, toggle)
+      renderTasks(list, tasks, toggle, remove)
       save()
     }
     input.value = ''
@@ -59,6 +68,7 @@ function renderTasks(
   list: HTMLElement,
   tasks: readonly Task[],
   onToggle: (index: number) => void,
+  onRemove: (index: number) => void,
 ): void {
   list.replaceChildren(
     ...tasks.map((task, index) => {
@@ -73,8 +83,13 @@ function renderTasks(
       const label = document.createElement('label')
       label.append(box, text)
 
+      const button = document.createElement('button')
+      button.type = 'button'
+      button.textContent = 'Supprimer'
+      button.addEventListener('click', () => onRemove(index))
+
       const item = document.createElement('li')
-      item.append(label)
+      item.append(label, button)
       return item
     }),
   )
