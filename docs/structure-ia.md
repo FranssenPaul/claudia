@@ -22,7 +22,7 @@ Résumé d'une conversation du 22 décembre 2026 entre Paul et Claude, révisé 
 
 ## Ce qui reste à décider
 
-- Le jeu lui-même. Les idées de jeu se notent hors de ce dépôt public.
+- Le jeu lui-même. Idée la plus discutée : un tower defense avec les nombres premiers (voir « Pour plus tard : l'idée du jeu »).
 
 Tout ce qui suit est **recommandé par Claude**, à ajuster avec Paul.
 
@@ -126,6 +126,12 @@ Exercice utile à l'étape 5 : introduire volontairement une erreur de type et o
 - Personne ne sait encore bien comment un code entièrement écrit par l'IA vieillit sur plusieurs années. OpenAI le dit de sa propre expérience.
 - Une étude de 2026 trouve que les fichiers d'instructions n'améliorent pas en général la réussite des agents et augmentent les coûts de plus de 20 %. Les consignes y sont bien suivies, mais les descriptions générales du dépôt n'aident pas. D'où un `AGENTS.md` minimal, fait de commandes et de règles propres au projet.
 - Pour le jeu, aucun test ne dira s'il est amusant.
+
+## Pour plus tard : l'idée du jeu
+
+Tower defense avec les nombres premiers. Les monstres portent un nombre, par exemple 60. Les tours 2, 3 et 5 le divisent, et il meurt en arrivant à 1. Une tour chère achève les grands nombres premiers. Une cagnotte limite les achats.
+
+Ce jeu se fera dans un autre dépôt, privé. Cette note sert de rappel.
 
 ## Sources
 
