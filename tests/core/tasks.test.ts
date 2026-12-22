@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { addTask } from '../../src/core/tasks'
+import { addTask, parseTasks } from '../../src/core/tasks'
 
 describe('ajouter une tâche', () => {
   test('la nouvelle tâche est en bas de la liste', () => {
@@ -23,5 +23,31 @@ describe('ajouter une tâche', () => {
       { text: 'Acheter du pain' },
       { text: 'Acheter du pain' },
     ])
+  })
+})
+
+describe('relire la liste enregistrée', () => {
+  test('les tâches gardent leur ordre', () => {
+    expect(parseTasks('[{"text":"Lire"},{"text":"Acheter du pain"}]')).toEqual([
+      { text: 'Lire' },
+      { text: 'Acheter du pain' },
+    ])
+  })
+
+  test('sans rien d’enregistré, la liste est vide', () => {
+    expect(parseTasks(null)).toEqual([])
+  })
+
+  test.each([
+    '',
+    '[{"text":"Li',
+    'null',
+    '{"text":"Lire"}',
+    '["Lire"]',
+    '[null]',
+    '[{"text":1}]',
+    '[{"text":"Lire"},{}]',
+  ])('le texte illisible « %s » donne une liste vide', (saved) => {
+    expect(parseTasks(saved)).toEqual([])
   })
 })
