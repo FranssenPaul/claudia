@@ -6,15 +6,15 @@ Paul ferme la page, la rouvre plus tard, et reprend sa liste là où il en étai
 
 ## Critères d'acceptation
 
-- [ ] La liste contient « Lire », puis « Acheter du pain ». Après un rechargement
+- [x] La liste contient « Lire », puis « Acheter du pain ». Après un rechargement
       de la page, elle contient les mêmes tâches, dans le même ordre.
-- [ ] Même résultat après avoir fermé puis rouvert le navigateur.
-- [ ] L'enregistrement se fait tout seul à chaque ajout, sans bouton.
-- [ ] À la toute première ouverture, la liste est vide et aucun message ne
+- [x] Même résultat après avoir fermé puis rouvert le navigateur.
+- [x] L'enregistrement se fait tout seul à chaque ajout, sans bouton.
+- [x] À la toute première ouverture, la liste est vide et aucun message ne
       s'affiche.
-- [ ] Si les données enregistrées sont illisibles, la page s'ouvre avec une liste
+- [x] Si les données enregistrées sont illisibles, la page s'ouvre avec une liste
       vide et on peut ajouter des tâches.
-- [ ] Si le navigateur refuse d'enregistrer, la tâche apparaît quand même et la
+- [x] Si le navigateur refuse d'enregistrer, la tâche apparaît quand même et la
       page affiche « La liste ne peut pas être enregistrée. »
 
 ## Hors périmètre

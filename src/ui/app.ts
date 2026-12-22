@@ -1,7 +1,8 @@
 import { addTask, type Task } from '../core/tasks'
+import { loadTasks, saveTasks } from './storage'
 
 export function mountApp(root: HTMLElement): void {
-  let tasks: readonly Task[] = []
+  let tasks = loadTasks()
 
   const title = document.createElement('h1')
   title.textContent = 'Mes tâches'
@@ -21,17 +22,25 @@ export function mountApp(root: HTMLElement): void {
   const form = document.createElement('form')
   form.append(label, input, button)
 
+  const message = document.createElement('p')
+  message.setAttribute('role', 'alert')
+
   const list = document.createElement('ul')
+  renderTasks(list, tasks)
 
   form.addEventListener('submit', (event) => {
     event.preventDefault()
-    tasks = addTask(tasks, input.value)
-    renderTasks(list, tasks)
+    const updated = addTask(tasks, input.value)
+    if (updated !== tasks) {
+      tasks = updated
+      renderTasks(list, tasks)
+      message.textContent = saveTasks(tasks) ? '' : 'La liste ne peut pas être enregistrée.'
+    }
     input.value = ''
     input.focus()
   })
 
-  root.replaceChildren(title, form, list)
+  root.replaceChildren(title, form, message, list)
 }
 
 function renderTasks(list: HTMLElement, tasks: readonly Task[]): void {

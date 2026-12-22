@@ -5,6 +5,7 @@ import { mountApp } from '../../src/ui/app'
 let root: HTMLElement
 
 beforeEach(() => {
+  localStorage.clear()
   root = document.createElement('main')
   document.body.replaceChildren(root)
   mountApp(root)

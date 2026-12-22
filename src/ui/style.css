@@ -40,6 +40,15 @@ button {
   cursor: pointer;
 }
 
+[role='alert'] {
+  margin: 0.5rem 0 0;
+  color: #b42318;
+}
+
+[role='alert']:empty {
+  margin: 0;
+}
+
 ul {
   padding: 0;
   list-style: none;
