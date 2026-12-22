@@ -120,6 +120,17 @@ describe('garder les tâches cochées', () => {
     expect(checked()).toEqual([true, false])
   })
 
+  // Avant le rechargement, c'est le navigateur qui montre la case cochée : seule la
+  // liste relue prouve que la bonne tâche a été retenue.
+  test('avec deux textes identiques, la tâche retenue est celle qui a été cochée', () => {
+    openPage()
+    add('Acheter du pain')
+    add('Acheter du pain')
+    boxes()[1].click()
+    openPage()
+    expect(checked()).toEqual([false, true])
+  })
+
   test('après un rechargement, une tâche décochée le reste', () => {
     openPage()
     add('Lire')
