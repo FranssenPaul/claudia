@@ -9,6 +9,9 @@ Avant de proposer une fonctionnalité ou un outil, lire `docs/vision.md` et
 `docs/decisions.md`. Y noter toute nouvelle décision de Paul, avec sa raison.
 Ne pas y décrire le code.
 
+Ne coder une fonctionnalité qu'à partir d'une fiche de `specs/` fusionnée par
+Paul, et s'en tenir à ses critères.
+
 ## Règles
 
 - Noms de fichiers, de fonctions et de variables en anglais. Textes affichés,
