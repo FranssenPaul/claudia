@@ -2,7 +2,11 @@
 
 Résumé d'une conversation du 22 décembre 2026 entre Paul et Claude, révisé le même jour dans Claude Code avant la création du dépôt.
 
+**Plan terminé le 22 décembre 2026 : les 9 étapes sont faites.** L'étape 8 (`/coder`) a été faite avant l'étape 7 (le relecteur), car la procédure s'était déjà répétée. L'étape 9 a donné le dépôt modèle [`modele-ia`](https://github.com/FranssenPaul/modele-ia). Ce fichier reste comme trace de l'apprentissage.
+
 ## Pour l'agent qui lit ce fichier
+
+Ces consignes valaient pendant l'apprentissage.
 
 - Paul pilote, l'IA écrit le code.
 - Le but de ce premier projet est **d'apprendre la structure**, pas de produire vite. Le code lui-même n'a pas d'importance.
