@@ -49,5 +49,9 @@ modifier son entrée et dire pourquoi.
   exécution par changement et rien à installer pour un simple texte, pour
   économiser les minutes. Zéro approbation requise : Paul ne peut pas approuver
   une pull request ouverte sous son propre compte.
+- **Un skill `/coder`, que Paul seul peut lancer.** Il fixe l'ordre du travail,
+  répété à l'identique pour les fiches 001 et 002, et laisse Paul choisir le
+  moment. Il attend son accord sur le plan. Le hook et GitHub restent en dehors :
+  ils vérifient même si une étape est sautée.
 - **Fusion par Paul uniquement.** C'est lui qui essaie le résultat avant de
   l'accepter.
